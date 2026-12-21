@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.*
+*.log
+ritmo-diario-*.json
+ritmo-treinos-*.csv
+.DS_Store
