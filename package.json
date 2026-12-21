@@ -1,6 +1,6 @@
 {
   "name": "ritmo-app",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "private": true,
   "description": "Treinamento pessoal em casa, planejamento adaptativo e evolução",
   "scripts": {

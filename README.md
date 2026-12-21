@@ -1,6 +1,6 @@
 # Ritmo — Treino pessoal
 
-Aplicação web responsiva para organizar treinos em casa, acompanhar séries e registrar evolução e bem-estar. Versão 5.0.0.
+Aplicação web responsiva para organizar treinos em casa, acompanhar séries e registrar evolução e bem-estar. Versão 5.0.1.
 
 ## Recursos
 
@@ -53,7 +53,7 @@ O planejador é baseado em regras, não uma IA generativa, e não substitui orie
 
 ## Publicação
 
-A pasta `dist/` é publicada no GitHub Pages pelo workflow `.github/workflows/pages.yml`. Configure **Settings → Pages → Build and deployment → Source → GitHub Actions**. O workflow executa os testes e publica exclusivamente a pasta estática; também oferece execução manual.
+A pasta `dist/` é publicada no GitHub Pages pelo workflow `.github/workflows/pages.yml`. Configure **Settings → Pages → Build and deployment → Source → GitHub Actions**. O workflow executa os testes e publica exclusivamente a pasta estática; também oferece execução manual. Se o Pages estiver configurado para publicar a raiz da branch main, o index.html da raiz encaminha automaticamente para dist/.
 
 O GitHub Pages no plano gratuito requer repositório público, conforme a documentação do GitHub. A aplicação publicada fica acessível na internet; as informações preenchidas continuam locais no navegador. Não publique backups ou arquivos com dados pessoais.
 
