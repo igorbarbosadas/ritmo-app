@@ -1,13 +1,14 @@
 # Ritmo — Treino pessoal
 
-Aplicação web responsiva para organizar treinos em casa, acompanhar séries e registrar evolução e bem-estar. Versão 4.0.0.
+Aplicação web responsiva para organizar treinos em casa, acompanhar séries e registrar evolução e bem-estar. Versão 5.0.0.
 
 ## Recursos
 
 - Avaliação de perfil, objetivos, experiência, equipamentos e restrições; planejador adaptativo local.
 - Treinos guiados com animações originais, registro de séries, cargas, repetições e intervalos de descanso.
 - Calendário mensal com plano atual, atividades realizadas e check-ins.
-- Biblioteca de 12 movimentos, pesquisa, filtros e favoritos.
+- Biblioteca visual de 12 movimentos, com vídeos MP4 ilustrativos, 24 imagens WebP, animação interativa, pesquisa, filtros e favoritos.
+- Seis referências externas do YouTube selecionadas por correspondência com exercícios específicos, sem incorporação de player externo.
 - Relatório de 7, 30 e 90 dias, histórico por exercício e exportação CSV.
 - Peso, medidas corporais, diário de bem-estar, modo noturno, importação e exportação de backup JSON.
 
@@ -29,7 +30,9 @@ Abra http://localhost:8080 no navegador. A pasta `dist/` é a aplicação estát
 | dist/index.html | Estrutura de navegação e diálogos |
 | dist/app.js | Estado local, telas e interações de treino |
 | dist/planner.js | Motor de planejamento por regras |
-| dist/exercise.js | Biblioteca e animações |
+| dist/exercise.js | Biblioteca, seletor multimídia e animações |
+| dist/media/ | Mídia original otimizada e imagem do painel |
+| dist/design-v5.css | Estilos da nova interface multimídia |
 | dist/agenda.js | Agenda e relatórios |
 | dist/insights.js | Datas, estatísticas e exportação |
 | dist/style.css, theme.css | Interface responsiva e temas |
@@ -50,4 +53,15 @@ O planejador é baseado em regras, não uma IA generativa, e não substitui orie
 
 ## Publicação
 
-A aplicação estática pode ser hospedada em qualquer servidor HTTPS. Não publique backups ou arquivos locais contendo dados pessoais.
+A pasta `dist/` é publicada no GitHub Pages pelo workflow `.github/workflows/pages.yml`. Configure **Settings → Pages → Build and deployment → Source → GitHub Actions**. O workflow executa os testes e publica exclusivamente a pasta estática; também oferece execução manual.
+
+O GitHub Pages no plano gratuito requer repositório público, conforme a documentação do GitHub. A aplicação publicada fica acessível na internet; as informações preenchidas continuam locais no navegador. Não publique backups ou arquivos com dados pessoais.
+
+**Migração de hospedagem:** o armazenamento é separado por origem. No endereço anterior, exporte um backup em Perfil; no novo endereço, importe em Perfil e reconfirme a avaliação. Não há sincronização automática.
+
+### Referências externas de demonstração
+
+- British Heart Foundation: [Strength exercises you can do at home](https://www.youtube.com/watch?v=NkHMLUmckUI) — trechos de elevação de calcanhares, sentar e levantar, rosca sentada, ponte e flexão na parede.
+- Cleveland Clinic: [Cardiac Rehabilitation Exercises](https://www.youtube.com/watch?v=JIXkf_i3kG0) — trecho de remada sentada inclinada. Referência de execução, não indicação de reabilitação cardíaca.
+
+Os vídeos externos abrem sob demanda no YouTube; não são copiados nem incorporados. Os vídeos MP4 e imagens internas são renderizações originais do mesmo modelo ilustrativo usado na animação, sem áudio e sem reproduzir material de terceiros. A imagem editorial do painel foi gerada para o projeto. Para recriar as animações em assets estáticos, consulte `scripts/render-media.cjs` (requer @napi-rs/canvas e FFmpeg voluntariamente; não é necessário para executar o app).

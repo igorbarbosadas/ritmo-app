@@ -44,10 +44,55 @@ function drawBridge(ctx,z){ellipse(ctx,101,201,25,18,C.skin);rr(ctx,77,186,11,27
 function drawMarch(ctx,z){chairSide(ctx);path(ctx,[[163,179],[217,183],[219,233]],C.clothDark,23);path(ctx,[[219,233],[239,239]],C.shoe,13);const knee=[229,188-29*z],ankle=[238+9*z,234-22*z];path(ctx,[[176,181],knee,ankle],C.cloth,23);path(ctx,[ankle,[ankle[0]+21,ankle[1]+5]],C.shoe,13);rr(ctx,142,91,49,93,21,C.cloth);ellipse(ctx,167,72,21,25,C.skin);rr(ctx,148,48,30,10,5,C.ink);rr(ctx,160,91,14,15,5,C.skin);path(ctx,[[166,112],[174,145],[205,166]],C.skin,13);path(ctx,[[166,112],[170,130]],C.clothDark,18);arrow(ctx,274,213,0,-35);}
 
 function draw(canvas,id,phase){const rect=canvas.getBoundingClientRect();if(rect.width===0||rect.height===0)return;const dpr=Math.min(window.devicePixelRatio||1,2);const w=Math.round(rect.width*dpr),h=Math.round(rect.height*dpr);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}const ctx=canvas.getContext('2d');if(!ctx)return;const scale=Math.min(w/480,h/268);ctx.setTransform(scale,0,0,scale,(w-480*scale)/2,(h-268*scale)/2);background(ctx,id);let z=smooth(phase);switch(id){case 'curl':drawCurl(ctx,z);break;case 'raise':drawRaise(ctx,z);break;case 'press':drawPress(ctx,z);break;case 'shoulders':drawShoulders(ctx,phase);break;case 'wrists':drawWrists(ctx,phase);break;case 'breath':drawBreath(ctx,z);break;case 'row':drawRow(ctx,z);break;case 'wallpush':drawWall(ctx,z);break;case 'sitstand':drawSitStand(ctx,z);break;case 'calf':drawCalf(ctx,z);break;case 'bridge':drawBridge(ctx,z);break;case 'march':drawMarch(ctx,z);break;}}
-function destroy(){if(active){cancelAnimationFrame(active.raf);window.removeEventListener('resize',active.redraw);active=null;}}
-function mount(container,id){destroy();const guide=guides[id];if(!container||!guide)return;const canvas=container.querySelector('canvas'),range=container.querySelector('.motion-range'),play=container.querySelector('.motion-play'),status=container.querySelector('.motion-status');if(!canvas||!range||!play||!status)return;let phase=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=performance.now();const session={raf:0,redraw:()=>draw(canvas,id,phase)};active=session;function refresh(){draw(canvas,id,phase);const v=String(Math.round(phase*100));if(range.value!==v)range.value=v;const label=playing?'Pausar':'Reproduzir';if(play.textContent!==label){play.textContent=label;play.setAttribute('aria-pressed',String(playing));}const i=phase<.12?0:phase<.52?1:2;if(status.textContent!==guide.cues[i])status.textContent=guide.cues[i];}
-function tick(now){if(active!==session)return;if(playing){phase=(phase+Math.min(.12,(now-last)/1000)/guide.cycle)%1;refresh();}last=now;session.raf=requestAnimationFrame(tick);}
-play.addEventListener('click',()=>{playing=!playing;refresh();});range.addEventListener('input',()=>{phase=Number(range.value)/100;playing=false;refresh();});window.addEventListener('resize',session.redraw);refresh();session.raf=requestAnimationFrame(tick);}
-function markup(id){const g=guides[id];return '<div class="motion-view" data-motion="'+id+'"><div class="motion-canvas"><span class="motion-tag">DEMONSTRAÇÃO ILUSTRATIVA</span><canvas aria-label="Ilustração animada de '+g.title+'" role="img"></canvas><span class="motion-focus">'+g.focus+'</span></div><div class="motion-controls"><button type="button" class="btn secondary motion-play" aria-pressed="false">Reproduzir</button><input type="range" class="motion-range" min="0" max="100" value="0" aria-label="Posição da animação"></div><div class="motion-instruction"><span class="motion-dot"></span><p class="motion-status">'+g.cues[0]+'</p></div></div>';}
-window.RitmoMotion={guides,mount,markup,destroy};
+/* Media preferences are local and never transmitted. */
+const modes={video:'Vídeo',images:'Imagens',animation:'Animação'};
+const references={
+ curl:{provider:'British Heart Foundation',url:'https://www.youtube.com/watch?v=NkHMLUmckUI&t=177s'},
+ sitstand:{provider:'British Heart Foundation',url:'https://www.youtube.com/watch?v=NkHMLUmckUI&t=151s'},
+ calf:{provider:'British Heart Foundation',url:'https://www.youtube.com/watch?v=NkHMLUmckUI&t=42s'},
+ bridge:{provider:'British Heart Foundation',url:'https://www.youtube.com/watch?v=NkHMLUmckUI&t=274s'},
+ wallpush:{provider:'British Heart Foundation',url:'https://www.youtube.com/watch?v=NkHMLUmckUI&t=320s'},
+ row:{provider:'Cleveland Clinic',url:'https://www.youtube.com/watch?v=JIXkf_i3kG0&t=497s'}
+};
+function referenceLink(id){const r=references[id];return r?'<div class="motion-reference"><span class="yt-mark" aria-hidden="true">▶</span><div><b>Vídeo de referência</b><span>'+r.provider+' · em inglês</span></div><a href="'+r.url+'" target="_blank" rel="noopener noreferrer" class="link-btn">Ver no YouTube</a><p class="fine">Referência externa de execução; pode mostrar variações. Respeite a avaliação e os exercícios autorizados para você.</p></div>':'';}
+
+function preferredMode(){
+ try{const saved=localStorage.getItem('ritmo-media-mode-v1');if(Object.hasOwn(modes,saved))return saved;}catch{}
+ return typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches?'images':'video';
+}
+function saveMode(mode){try{localStorage.setItem('ritmo-media-mode-v1',mode);}catch{}}
+function mediaPath(id,part){return './media/'+id+'-'+part;}
+function destroy(){
+ if(active){if(active.raf)cancelAnimationFrame(active.raf);if(active.redraw)window.removeEventListener('resize',active.redraw);if(active.video)active.video.pause();active=null;}
+}
+function pane(id,mode){
+ const g=guides[id];
+ if(mode==='images')return '<div class="motion-stills"><figure><img src="'+mediaPath(id,'start.webp')+'" alt="'+g.title+', posição inicial" width="480" height="268"><figcaption>Posição inicial</figcaption></figure><figure><img src="'+mediaPath(id,'move.webp')+'" alt="'+g.title+', posição durante o movimento" width="480" height="268"><figcaption>Durante o movimento</figcaption></figure></div><p class="media-caption">Consulte as duas posições e as instruções abaixo. Volte com controle à posição inicial.</p>';
+ if(mode==='video')return '<div class="motion-video-wrap"><video controls playsinline preload="metadata" poster="'+mediaPath(id,'start.webp')+'" aria-label="Vídeo ilustrativo: '+g.title+'"><source src="'+mediaPath(id,'demo.mp4')+'" type="video/mp4">Seu navegador não reproduz este vídeo. Selecione Imagens.</video></div><p class="media-caption">Vídeo ilustrativo, sem áudio. Use os controles do player para pausar, avançar e repetir.</p>';
+ return '<div class="motion-canvas"><span class="motion-tag">DEMONSTRAÇÃO ILUSTRATIVA</span><canvas aria-label="Ilustração animada de '+g.title+'" role="img"></canvas><span class="motion-focus">'+g.focus+'</span></div><div class="motion-controls"><button type="button" class="btn secondary motion-play" aria-pressed="false">Reproduzir</button><input type="range" class="motion-range" min="0" max="100" value="0" aria-label="Posição da animação"></div><div class="motion-instruction"><span class="motion-dot"></span><p class="motion-status">'+g.cues[0]+'</p></div>';
+}
+function mountAnimation(container,id){
+ const guide=guides[id],canvas=container.querySelector('canvas'),range=container.querySelector('.motion-range'),play=container.querySelector('.motion-play'),status=container.querySelector('.motion-status');if(!canvas||!range||!play||!status)return;
+ let phase=0,playing=false,last=performance.now();const session={raf:0,redraw:()=>draw(canvas,id,phase)};active=session;
+ function refresh(){draw(canvas,id,phase);const v=String(Math.round(phase*100));if(range.value!==v)range.value=v;const label=playing?'Pausar':'Reproduzir';if(play.textContent!==label){play.textContent=label;play.setAttribute('aria-pressed',String(playing));}const i=phase<.12?0:phase<.52?1:2;if(status.textContent!==guide.cues[i])status.textContent=guide.cues[i];}
+ function tick(now){if(active!==session)return;if(playing){phase=(phase+Math.min(.12,(now-last)/1000)/guide.cycle)%1;refresh();}last=now;session.raf=requestAnimationFrame(tick);}
+ play.addEventListener('click',()=>{playing=!playing;refresh();});range.addEventListener('input',()=>{phase=Number(range.value)/100;playing=false;refresh();});window.addEventListener('resize',session.redraw);refresh();session.raf=requestAnimationFrame(tick);
+}
+function mount(container,id){
+ destroy();if(!container||!Object.hasOwn(guides,id))return;
+ function useMode(mode){
+  if(!Object.hasOwn(modes,mode))return;destroy();
+  container.querySelectorAll('[data-media-mode]').forEach(b=>{const selected=b.dataset.mediaMode===mode;b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected));});
+  const content=container.querySelector('.motion-content');content.innerHTML=pane(id,mode);
+  if(mode==='animation')mountAnimation(content,id);
+  else if(mode==='video'){
+   const video=content.querySelector('video');active={video};
+   video.addEventListener('error',()=>{if(content.isConnected){const caption=content.querySelector('.media-caption');caption.textContent='Não foi possível carregar o vídeo. Selecione Imagens ou Animação.';}});
+  }
+ }
+ container.onclick=e=>{const b=e.target.closest('[data-media-mode]');if(!b)return;saveMode(b.dataset.mediaMode);useMode(b.dataset.mediaMode);};
+ useMode(preferredMode());
+}
+function markup(id){const g=guides[id];if(!g)return '';const mode=preferredMode();return '<div class="motion-view" data-motion="'+id+'"><div class="motion-tabbar" role="group" aria-label="Formato da demonstração">'+Object.entries(modes).map(([k,label])=>'<button type="button" data-media-mode="'+k+'" aria-pressed="'+(k===mode)+'" class="media-tab '+(k===mode?'active':'')+'">'+label+'</button>').join('')+'</div><div class="motion-content">'+pane(id,mode)+'</div>'+referenceLink(id)+'</div>';}
+window.RitmoMotion={guides,mount,markup,destroy,renderFrame:draw,references};
 })();
