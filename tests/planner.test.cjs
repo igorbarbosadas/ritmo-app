@@ -2,7 +2,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 require('../dist/planner.js');
 const P=globalThis.RitmoPlanner;
-const make=(x={})=>({...P.defaultProfile(),assessmentComplete:true,cleared:true,pain:'none',legPermission:true,floorOk:true,...x});
+const make=(x={})=>({...P.defaultProfile(),gear:['dumbbells','mat','chair','wall'],assessmentComplete:true,cleared:true,pain:'none',legPermission:true,floorOk:true,...x});
 test('beginners do not get consecutive strength sessions or excessive sets',()=>{
  const p=P.generate(make({days:[0,1,2,3,4,5,6],level:'beginner'}));
  const strength=p.schedule.filter(x=>['p-a','p-b'].includes(x.planId));
@@ -42,4 +42,8 @@ test('heavy prior effort reduces volume and opens longer recovery',()=>{
  assert.equal(p.schedule.filter(x=>['p-a','p-b'].includes(x.planId)).length,1);
  assert.equal(p.configs['p-a'].rest,120);
  p.configs['p-a'].exercises.forEach(e=>{assert.equal(e.sets,1);assert.equal(e.amount,4);});
+});
+
+test('new profiles use a neutral goal, no equipment or medication assumptions',()=>{
+ const p=P.defaultProfile();assert.equal(p.goal,'fitness');assert.deepEqual(p.gear,[]);assert.equal(p.medicationTracking,false);assert.equal(p.age,'');assert.equal(p.weight,'');assert.equal(P.safeStatus(p).ok,false);
 });

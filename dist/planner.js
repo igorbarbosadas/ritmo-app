@@ -4,7 +4,7 @@
 const DAYS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
 const GOALS={loss:'Redução de gordura e preservação muscular',strength:'Força e resistência muscular',fitness:'Condicionamento e bem-estar',mobility:'Mobilidade e autonomia'};
 const LEVELS={beginner:'Iniciante / retomando',regular:'Já treino com regularidade',experienced:'Tenho experiência'};
-const EQUIPMENT={dumbbells:'Halteres ajustáveis',mat:'Colchonete',chair:'Cadeira firme',wall:'Parede livre'};
+const EQUIPMENT={dumbbells:'Halteres (fixos ou ajustáveis)',mat:'Colchonete ou superfície confortável',chair:'Cadeira firme',wall:'Parede livre'};
 const META={
  curl:{needs:['dumbbells','chair'],group:'arms',load:true},raise:{needs:['chair'],group:'shoulders'},
  press:{needs:['dumbbells','mat'],group:'push',load:true,floor:true},
@@ -13,7 +13,7 @@ const META={
  sitstand:{needs:['chair'],group:'legs',lower:true,standing:true},calf:{needs:['chair'],group:'legs',lower:true,standing:true},
  bridge:{needs:['mat'],group:'legs',lower:true,floor:true,back:true},march:{needs:['chair'],group:'legs',lower:true}
 };
-function defaultProfile(){return {name:'',age:'',height:'',weight:'',goal:'loss',level:'beginner',days:[0,2,4],minutes:20,equipment:'Halteres ajustáveis com anilhas e colchonete',gear:['dumbbells','mat','chair','wall'],maxLoad:'',pain:'unknown',floorOk:false,legPermission:false,avoid:[],cleared:false,assessmentComplete:false,medication:false};}
+function defaultProfile(){return {name:'',age:'',height:'',weight:'',goal:'fitness',level:'beginner',days:[0,2,4],minutes:20,equipment:'',gear:[],maxLoad:'',pain:'unknown',floorOk:false,legPermission:false,avoid:[],cleared:false,assessmentComplete:false,medication:false,medicationTracking:false};}
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,Number(n)));
 function safeStatus(p){
  if(!p.assessmentComplete)return {ok:false,text:'Complete sua avaliação inicial'};

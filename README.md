@@ -1,8 +1,11 @@
 # Ritmo — Treino pessoal
 
-Aplicação web responsiva para organizar treinos em casa, acompanhar séries e registrar evolução e bem-estar. Versão 5.0.1.
+Aplicação web responsiva para organizar treinos em casa, acompanhar séries e registrar evolução e bem-estar. Versão 5.5.0.
 
 ## Recursos
+
+- Uso sem conta, com perfis locais independentes e onboarding neutro para adultos a partir de 18 anos.
+- Objetivos de condicionamento, força, mobilidade e composição corporal, sem equipamentos ou medicação predefinidos.
 
 - Avaliação de perfil, objetivos, experiência, equipamentos e restrições; planejador adaptativo local.
 - Treinos guiados com animações originais, registro de séries, cargas, repetições e intervalos de descanso.
@@ -29,6 +32,7 @@ Abra http://localhost:8080 no navegador. A pasta `dist/` é a aplicação estát
 | --- | --- |
 | dist/index.html | Estrutura de navegação e diálogos |
 | dist/app.js | Estado local, telas e interações de treino |
+| dist/profiles.js | Armazenamento local, migração e seleção de perfis |
 | dist/planner.js | Motor de planejamento por regras |
 | dist/exercise.js | Biblioteca, seletor multimídia e animações |
 | dist/media/ | Mídia original otimizada e imagem do painel |
@@ -40,7 +44,7 @@ Abra http://localhost:8080 no navegador. A pasta `dist/` é a aplicação estát
 
 ## Dados e segurança
 
-Nenhum dado pessoal, credencial ou backup é incluído neste repositório. Os registros são armazenados no navegador por origem e não são sincronizados entre dispositivos. Exporte backups antes de mudanças de navegador ou domínio; trate-os como arquivos sensíveis. A importação de backup exige nova confirmação da avaliação. O CSV de treinamento exclui notas pessoais e protege células de texto contra fórmulas.
+Nenhum dado pessoal, credencial ou backup é incluído neste repositório. Os registros são armazenados no navegador por origem, separados por perfil local. Não existe login, senha ou sincronização: qualquer pessoa com acesso ao mesmo perfil de navegador pode alternar e consultar registros. Em computador compartilhado, use perfis separados do navegador. Os registros legados de ritmo-v1 são migrados para o primeiro perfil, sem apagar o original antes de salvar a migração. O backup exporta somente o perfil ativo, e a importação substitui somente esse perfil. Exporte backups antes de mudanças de navegador ou domínio; trate-os como arquivos sensíveis. A importação de backup exige nova confirmação da avaliação. O CSV de treinamento exclui notas pessoais e protege células de texto contra fórmulas.
 
 O planejador é baseado em regras, não uma IA generativa, e não substitui orientação clínica ou profissional. A aplicação não prescreve medicamentos, doses, metas de emagrecimento rápido ou aumento obrigatório de carga. As ilustrações não certificam a execução dos exercícios.
 
@@ -48,7 +52,7 @@ O planejador é baseado em regras, não uma IA generativa, e não substitui orie
 
 - Validação de instalação e uso em dispositivos Android/iOS físicos.
 - Testes end-to-end de restauração de backup e navegação mobile.
-- Caso desejado, conta individual e sincronização com consentimento, controle de acesso e exportação/exclusão de dados.
+- Conta opcional e sincronização com consentimento, controle de acesso e exportação/exclusão de dados; o modo local continuará disponível.
 - Avaliação profissional do catálogo e fluxos de treino antes de ampliar o uso.
 
 ## Publicação

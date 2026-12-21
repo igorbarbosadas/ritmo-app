@@ -4,30 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#202128">
-<meta name="description" content="Planejamento inteligente, treino guiado e evolução pessoal.">
+<meta name="description" content="Treino guiado, planejamento personalizado e evolução, sem cadastro.">
 <title>Ritmo — Treino pessoal</title>
-<link rel="stylesheet" href="./style.css">
-<link rel="stylesheet" href="./theme.css">
-<link rel="stylesheet" href="./design-v5.css">
+<link rel="stylesheet" href="./style.css?v=5.5.0">
+<link rel="stylesheet" href="./theme.css?v=5.5.0">
+<link rel="stylesheet" href="./design-v5.css?v=5.5.0">
 <link rel="manifest" href="./manifest.webmanifest">
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
-<a href="#inicio" class="brand" aria-label="Ritmo início"><span class="logo"><i></i><i></i><i></i></span><span>ritmo<span class="brand-dot">.</span><small>PERSONAL TRAINING</small></span></a>
+<a href="#inicio" class="brand" aria-label="Ritmo início"><span class="logo"><i></i><i></i><i></i></span><span>ritmo<span class="brand-dot">.</span><small>TREINO &amp; BEM-ESTAR</small></span></a>
 <nav aria-label="Navegação principal" id="nav"></nav>
-<div class="sidebar-foot"><div class="equipment"><span class="equip-icon">◆</span><div><b>Seu espaço de treino</b><small>Halteres ajustáveis e colchonete</small></div></div><p>Dados neste dispositivo</p></div>
+<div class="sidebar-foot"><div class="equipment"><span class="equip-icon">◆</span><div><b>Seu espaço de treino</b><small id="equipment-summary">Configure seus equipamentos</small></div></div><p>Dados neste dispositivo</p></div>
 </aside>
-<main id="main" tabindex="-1"><div class="topbar"><div id="breadcrumb">Seu painel</div><div class="top-right"><span id="today"></span><button type="button" class="theme-toggle" data-action="theme" id="theme-toggle" aria-label="Ativar modo noturno">☾</button><button class="avatar" data-nav="perfil" aria-label="Meu perfil">R</button></div></div><div id="page"></div></main>
+<main id="main" tabindex="-1"><div class="topbar"><div id="breadcrumb">Seu painel</div><div class="top-right"><span id="today"></span><button type="button" class="theme-toggle" data-action="theme" id="theme-toggle" aria-label="Ativar modo noturno">☾</button><button class="profile-switch" type="button" data-nav="perfil" aria-label="Gerenciar perfis"><span class="avatar">R</span><span class="profile-switch-label" id="active-profile-label">Meu perfil</span><span aria-hidden="true">⌄</span></button></div></div><div id="page"></div></main>
 <nav class="mobile-nav" id="mobile-nav" aria-label="Navegação mobile"></nav>
 </div>
 <dialog id="modal" aria-labelledby="modal-title"><form id="modal-form"><header><div><h2 id="modal-title"></h2><p id="modal-subtitle"></p></div><button class="icon-btn" type="button" id="close-modal" aria-label="Fechar">×</button></header><div id="modal-body"></div><div id="modal-error" role="alert"></div><footer><button type="button" class="btn secondary" id="cancel-modal">Cancelar</button><button class="btn primary" id="modal-submit" type="submit">Salvar registro</button></footer></form></dialog>
 <dialog id="demo-modal" aria-labelledby="demo-name"><header><div><h2 id="demo-name"></h2><p id="demo-meta"></p></div><button type="button" class="icon-btn" id="close-demo" aria-label="Fechar demonstração">×</button></header><div id="demo-body"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="./exercise.js" defer></script>
-<script src="./planner.js" defer></script>
-<script src="./insights.js" defer></script>
-<script src="./agenda.js" defer></script>
-<script src="./app.js" defer></script>
+<script src="./exercise.js?v=5.5.0" defer></script>
+<script src="./planner.js?v=5.5.0" defer></script>
+<script src="./insights.js?v=5.5.0" defer></script>
+<script src="./agenda.js?v=5.5.0" defer></script>
+<script src="./profiles.js?v=5.5.0" defer></script>
+<script src="./app.js?v=5.5.0" defer></script>
 </body>
 </html>
