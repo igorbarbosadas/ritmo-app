@@ -1,8 +1,10 @@
 # Ritmo — Treino pessoal
 
-Aplicação web responsiva para organizar treinos em casa, acompanhar séries e registrar evolução e bem-estar. Versão 5.5.0.
+Aplicação web responsiva para organizar treinos em casa, acompanhar séries e registrar evolução e bem-estar. Versão 6.0.0.
 
 ## Recursos
+
+- Interface editorial com navegação mobile de cinco destinos, avaliação guiada em três etapas e temas claro/escuro coordenados (ver DESIGN.md).
 
 - Uso sem conta, com perfis locais independentes e onboarding neutro para adultos a partir de 18 anos.
 - Objetivos de condicionamento, força, mobilidade e composição corporal, sem equipamentos ou medicação predefinidos.
