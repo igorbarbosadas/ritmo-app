@@ -11,3 +11,6 @@
 - **Mídia:** reutilizar a foto editorial original, miniaturas e vídeos locais; vídeos não começam automaticamente. Ícones de navegação simples e consistentes, com texto. Não criar resultados, métricas ou depoimentos fictícios.
 - **Acessibilidade:** controles de toque com meta de 44px, foco visível, zoom, rótulos, modais nativos, preferência de movimento reduzido; nunca substituir avisos de segurança por decoração.
 - **Validação:** rodar `npm run check` e `npm test`, conferir responsividade em 360/390/1440 px quando o ambiente permitir, ambos os temas, fluxo de avaliação, navegação, mídia, formulário e estados vazios. Não declarar validação física ou conformidade WCAG completa sem evidência.
+
+## v6.1 — Treinos
+A tela de treinos usa uma única ficha por vez: seletor compacto, foto editorial, ação principal e lista de movimentos. O tema claro adota superfícies neutras frias e branco; o noturno, grafite. O laranja continua sendo a cor de ação. Demonstrações locais são mantidas e claramente identificadas como ilustrativas. Se a sessão estiver indisponível, a ação explica o motivo e vai diretamente à avaliação de bem-estar ou à explicação do bloqueio diário; nunca confirma orientação clínica automaticamente. Após salvar a avaliação, retorna aos treinos. As regras de segurança continuam vigentes.

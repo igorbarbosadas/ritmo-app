@@ -16,11 +16,19 @@ const META={
 function defaultProfile(){return {name:'',age:'',height:'',weight:'',goal:'fitness',level:'beginner',days:[0,2,4],minutes:20,equipment:'',gear:[],maxLoad:'',pain:'unknown',floorOk:false,legPermission:false,avoid:[],cleared:false,assessmentComplete:false,medication:false,medicationTracking:false};}
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,Number(n)));
 function safeStatus(p){
- if(!p.assessmentComplete)return {ok:false,text:'Complete sua avaliação inicial'};
- if(p.pain==='current')return {ok:false,text:'Dor ou mal-estar atual — aguarde avaliação'};
- if(!p.cleared)return {ok:false,text:'Rotina aguardando orientação profissional'};
- if(p.pain==='unknown')return {ok:false,text:'Informe se há dor ou limitação'};
- return {ok:true,text:'Rotina disponível conforme orientação profissional'};
+ if(!p.assessmentComplete)return {ok:false,reason:'assessment',text:'Complete sua avaliação inicial',detail:'Preencha as informações do perfil, equipamentos e bem-estar.'};
+ if(p.pain==='current')return {ok:false,reason:'pain',text:'Dor ou mal-estar atual — aguarde avaliação',detail:'Não inicie uma sessão com dor ou mal-estar. Procure orientação profissional.'};
+ if(p.pain==='unknown')return {ok:false,reason:'assessment',text:'Informe se há dor ou limitação',detail:'Revise a etapa de bem-estar da avaliação.'};
+ if(!p.cleared)return {ok:false,reason:'guidance',text:'Rotina aguardando orientação profissional',detail:p.pain==='sometimes'?'Você informou dor ou queimação ao se movimentar. Procure avaliação profissional antes de começar. Registre a orientação recebida somente se ela realmente ocorreu.':'Ainda não há orientação profissional registrada. Revise a avaliação para informar uma orientação que você realmente recebeu.'};
+ return {ok:true,reason:'ready',text:'Rotina disponível conforme orientação profissional'};
+}
+function sessionStatus(p,checkin,interrupted,plan){
+ const status=safeStatus(p);
+ if(!status.ok)return status;
+ if(interrupted)return {ok:false,reason:'interrupted',text:'Treino interrompido hoje',detail:'O registro de hoje indica interrupção por dor ou mal-estar. Não retome o treino hoje; procure orientação se os sintomas persistirem.'};
+ if(checkin?.mood==='Com mal-estar'||checkin?.water==='Dificuldade de beber líquidos')return {ok:false,reason:'checkin',text:'Adie seu treino agora',detail:'Seu check-in indica mal-estar ou dificuldade de hidratação. Se os sintomas persistirem ou forem importantes, procure orientação profissional.'};
+ if(plan&&plan.exercises.some(k=>!eligible(k,p)))return {ok:false,reason:'plan',text:'Revise os movimentos do plano',detail:'A rotina contém exercícios incompatíveis com os equipamentos ou limitações informados. Atualize seu plano antes de iniciar.'};
+ return status;
 }
 function eligible(key,p){
  const m=META[key]; if(!m)return false;
@@ -92,5 +100,5 @@ function generate(input,logs=[]){
  ];
  return {createdAt:new Date().toISOString(),goal:p.goal,minutes,schedule,plans,configs,reasons,status:safeStatus(p),noEligible:plans.length===0};
 }
-root.RitmoPlanner={defaultProfile,generate,safeStatus,eligible,META,DAYS,GOALS,LEVELS,EQUIPMENT};
+root.RitmoPlanner={defaultProfile,generate,safeStatus,sessionStatus,eligible,META,DAYS,GOALS,LEVELS,EQUIPMENT};
 })(typeof window!=='undefined'?window:globalThis);

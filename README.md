@@ -1,6 +1,6 @@
 # Ritmo — Treino pessoal
 
-Aplicação web responsiva para organizar treinos em casa, acompanhar séries e registrar evolução e bem-estar. Versão 6.0.0.
+Aplicação web responsiva para organizar treinos em casa, acompanhar séries e registrar evolução e bem-estar. Versão 6.1.0.
 
 ## Recursos
 

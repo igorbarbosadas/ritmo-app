@@ -47,3 +47,19 @@ test('heavy prior effort reduces volume and opens longer recovery',()=>{
 test('new profiles use a neutral goal, no equipment or medication assumptions',()=>{
  const p=P.defaultProfile();assert.equal(p.goal,'fitness');assert.deepEqual(p.gear,[]);assert.equal(p.medicationTracking,false);assert.equal(p.age,'');assert.equal(p.weight,'');assert.equal(P.safeStatus(p).ok,false);
 });
+
+test('readiness states explain missing guidance, active symptoms and assessment',()=>{
+ for(const [profile,reason] of [[make({cleared:false,pain:'sometimes'}),'guidance'],[make({pain:'current'}),'pain'],[make({assessmentComplete:false}),'assessment'],[make({pain:'unknown'}),'assessment']]){
+  const status=P.sessionStatus(profile,null,false);assert.equal(status.ok,false);assert.equal(status.reason,reason);assert.ok(status.detail.length>10);
+ }
+});
+test('readiness blocks current-day symptoms, hydration trouble and interrupted sessions',()=>{
+ for(const [checkin,interrupted,reason] of [[{mood:'Com mal-estar'},false,'checkin'],[{water:'Dificuldade de beber líquidos'},false,'checkin'],[null,true,'interrupted']]){
+  const status=P.sessionStatus(make(),checkin,interrupted);assert.equal(status.ok,false);assert.equal(status.reason,reason);
+ }
+});
+test('eligible assessed session can start but incompatible movements cannot',()=>{
+ assert.equal(P.sessionStatus(make(),null,false,{exercises:['curl','row']}).ok,true);
+ const status=P.sessionStatus(make({gear:['chair']}),null,false,{exercises:['curl']});
+ assert.equal(status.ok,false);assert.equal(status.reason,'plan');
+});
