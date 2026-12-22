@@ -6,30 +6,35 @@
 <meta name="theme-color" content="#f6f4ef">
 <meta name="description" content="Treino guiado, planejamento personalizado e evolução, sem cadastro.">
 <title>Ritmo — Treino pessoal</title>
-<link rel="stylesheet" href="./style.css?v=6.1.0">
-<link rel="stylesheet" href="./theme.css?v=6.1.0">
-<link rel="stylesheet" href="./design-v5.css?v=6.1.0">
+<link rel="stylesheet" href="./style.css?v=7.0.0">
+<link rel="stylesheet" href="./theme.css?v=7.0.0">
+<link rel="stylesheet" href="./design-v5.css?v=7.0.0">
+<link rel="stylesheet" href="./ritmo-v7.css?v=7.0.0">
 <link rel="manifest" href="./manifest.webmanifest">
 </head>
 <body>
+<a class="skip-link" href="#main">Ir para o conteúdo</a>
 <div class="app">
-<aside class="sidebar">
-<a href="#inicio" class="brand" aria-label="Ritmo início"><span class="logo"><i></i><i></i><i></i></span><span>ritmo<span class="brand-dot">.</span><small>TREINO &amp; BEM-ESTAR</small></span></a>
+<header class="sidebar app-header">
+<div class="app-header-inner">
+<a href="#inicio" class="brand" aria-label="Ritmo início"><span class="logo"><i></i><i></i><i></i></span><span>ritmo<span class="brand-dot">.</span></span></a>
 <nav aria-label="Navegação principal" id="nav"></nav>
-<div class="sidebar-foot"><div class="equipment"><span class="equip-icon">◆</span><div><b>Seu espaço de treino</b><small id="equipment-summary">Configure seus equipamentos</small></div></div><p>Dados neste dispositivo</p></div>
-</aside>
-<main id="main" tabindex="-1"><div class="topbar"><div class="top-heading"><a class="mobile-brand" href="#inicio" aria-label="Ritmo início"><span class="logo"><i></i><i></i><i></i></span><span>ritmo<span class="brand-dot">.</span></span></a><div id="breadcrumb">Seu painel</div></div><div class="top-right"><span id="today"></span><button type="button" class="theme-toggle" data-action="theme" id="theme-toggle" aria-label="Ativar modo noturno">☾</button><button class="profile-switch" type="button" data-nav="perfil" aria-label="Gerenciar perfis"><span class="avatar">R</span><span class="profile-switch-label" id="active-profile-label">Meu perfil</span><span aria-hidden="true">⌄</span></button></div></div><div id="page"></div></main>
+<div class="top-right"><span id="today"></span><button type="button" class="theme-toggle" data-action="theme" id="theme-toggle" aria-label="Ativar modo noturno">☾</button><button class="profile-switch" type="button" data-nav="perfil" aria-label="Gerenciar perfis"><span class="avatar">R</span><span class="profile-switch-label" id="active-profile-label">Meu perfil</span><span aria-hidden="true">⌄</span></button></div>
+</div>
+<div class="sidebar-foot" hidden><small id="equipment-summary"></small></div>
+</header>
+<main id="main" tabindex="-1"><div id="breadcrumb" class="sr-only">Seu painel</div><div id="page"></div></main>
 <nav class="mobile-nav" id="mobile-nav" aria-label="Navegação mobile"></nav>
 </div>
 <dialog id="nav-more" aria-labelledby="nav-more-title"><header><div><h2 id="nav-more-title">Mais opções</h2><p>Acompanhe sua rotina e seus registros.</p></div><button class="icon-btn" type="button" data-action="close-more" aria-label="Fechar menu">×</button></header><div class="more-links" id="more-links"></div></dialog>
 <dialog id="modal" aria-labelledby="modal-title"><form id="modal-form"><header><div><h2 id="modal-title"></h2><p id="modal-subtitle"></p></div><button class="icon-btn" type="button" id="close-modal" aria-label="Fechar">×</button></header><div id="modal-body"></div><div id="modal-error" role="alert"></div><footer><button type="button" class="btn secondary" id="cancel-modal">Cancelar</button><button class="btn primary" id="modal-submit" type="submit">Salvar registro</button></footer></form></dialog>
 <dialog id="demo-modal" aria-labelledby="demo-name"><header><div><h2 id="demo-name"></h2><p id="demo-meta"></p></div><button type="button" class="icon-btn" id="close-demo" aria-label="Fechar demonstração">×</button></header><div id="demo-body"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="./exercise.js?v=6.1.0" defer></script>
-<script src="./planner.js?v=6.1.0" defer></script>
-<script src="./insights.js?v=6.1.0" defer></script>
-<script src="./agenda.js?v=6.1.0" defer></script>
-<script src="./profiles.js?v=6.1.0" defer></script>
-<script src="./app.js?v=6.1.0" defer></script>
+<script src="./exercise.js?v=7.0.0" defer></script>
+<script src="./planner.js?v=7.0.0" defer></script>
+<script src="./insights.js?v=7.0.0" defer></script>
+<script src="./agenda.js?v=7.0.0" defer></script>
+<script src="./profiles.js?v=7.0.0" defer></script>
+<script src="./app.js?v=7.0.0" defer></script>
 </body>
 </html>

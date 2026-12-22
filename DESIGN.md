@@ -1,16 +1,24 @@
-# Ritmo — sistema visual v6
+# Ritmo — sistema visual 7.0
 
-**Direção:** um estúdio de movimento pessoal. Ambiente claro, quente e editorial; modo noturno grafite com laranja. A ação principal é o plano ou treino de hoje, não o volume de números.
+## Produto e direção
+Aplicativo de movimento pessoal para adultos. O sucesso é encontrar a sessão, ver os movimentos, registrar o que realmente fez e voltar ao seu histórico. O uso é sem conta; perfis, avaliação e treino continuam locais. As regras de segurança do planejador e os estados de orientação profissional foram preservados.
 
-- **Público:** adultos com objetivos e disponibilidades diferentes; uso doméstico ou onde houver equipamentos compatíveis. Mobile-first durante o exercício e desktop para organizar a semana. Sem cadastro obrigatório.
-- **Preservar:** marca ritmo., laranja, mídia original e suas fontes; fórmulas e regras de segurança do planejador, perfis locais, históricos, backups, filtros, sessões, links e dados. As ilustrações demonstrativas não são prescrição ou avaliação clínica.
-- **Tokens:** papéis ativos em `dist/design-v5.css`, sobre os estilos existentes. `--bg`, `--surface`, `--surface2`, `--surface3`, `--ink`, `--muted`, `--border`, `--accent`, `--accent-ink`, `--accent-soft`, `--action`, `--action-text`, `--focus`, `--danger`; mesmas relações nos dois temas. Laranja só para prioridade e seleção; aviso mantém os papéis de saúde existentes.
-- **Tipografia e espaço:** família de sistema; títulos compactos, corpo legível, numerais tabulares. Espaçamento 4/8/12/16/24/32; raio 10 para controle e 14–19 para superfície. Borda discreta em vez de sombras ornamentais.
-- **Navegação:** desktop agrupado em Treinar e Acompanhar; mobile: Início, Treinos, Plano, Evolução e Mais. Mais abre Agenda, Diário e Perfil. O perfil também fica no topo. Rótulos visíveis, estado selecionado e foco aparente.
-- **Superfícies:** Início prioriza o primeiro plano ou treino atual e acessos rápidos; Plano usa formulário em três etapas mantendo os campos no mesmo DOM, sem mudar a validação final; Agenda prioriza calendário; Biblioteca prioriza demonstração; Evolução, gráficos e histórico; Diário, registro cronológico; Perfil, controles locais e privacidade.
-- **Mídia:** reutilizar a foto editorial original, miniaturas e vídeos locais; vídeos não começam automaticamente. Ícones de navegação simples e consistentes, com texto. Não criar resultados, métricas ou depoimentos fictícios.
-- **Acessibilidade:** controles de toque com meta de 44px, foco visível, zoom, rótulos, modais nativos, preferência de movimento reduzido; nunca substituir avisos de segurança por decoração.
-- **Validação:** rodar `npm run check` e `npm test`, conferir responsividade em 360/390/1440 px quando o ambiente permitir, ambos os temas, fluxo de avaliação, navegação, mídia, formulário e estados vazios. Não declarar validação física ou conformidade WCAG completa sem evidência.
+**Modo:** Operação durante o treino; editorial na descoberta e na primeira sessão. Um produto fitness brasileiro, acolhedor e ativo, sem a aparência de painel administrativo. Marca existente em laranja, preto/creme neutro, tipografia forte.
 
-## v6.1 — Treinos
-A tela de treinos usa uma única ficha por vez: seletor compacto, foto editorial, ação principal e lista de movimentos. O tema claro adota superfícies neutras frias e branco; o noturno, grafite. O laranja continua sendo a cor de ação. Demonstrações locais são mantidas e claramente identificadas como ilustrativas. Se a sessão estiver indisponível, a ação explica o motivo e vai diretamente à avaliação de bem-estar ou à explicação do bloqueio diário; nunca confirma orientação clínica automaticamente. Após salvar a avaliação, retorna aos treinos. As regras de segurança continuam vigentes.
+## Benchmark (referências de padrões, não cópias)
+- Hevy — registro de cada série, histórico anterior, descanso, rotina e foco na execução. https://www.hevyapp.com/features/workout-rest-timer/
+- Fitbod — rotina personalizada, equipamento, objetivo, feedback e histórico. https://help.fitbod.me/hc/en-us/articles/360004429814-How-Fitbod-Creates-Your-Workout
+- Nike Training Club — fotografia editorial e descoberta de atividades por conteúdo e modalidade. https://www.nike.com/ntc-app
+- UI/UX Pro Max: busca “fitness workout tracking app mobile”; paleta energética laranja, display Barlow Condensed, hierarquia de ação. A sugestão de página promocional foi descartada por não servir à área de treino logada.
+
+## Sistema
+- CSS ativo: `dist/ritmo-v7.css` sobrescreve tokens sem alterar dados, etapas do plano, relatórios, mídia, histórico ou acesso.
+- Tema claro: fundo #F4F3F1, superfícies brancas, tinta #18191B, acento #F97316; noturno: fundo #101113, superfícies #1B1D20, tinta #F7F5F1, acento #FF812C. Texto em botões laranja é escuro.
+- Tipografia: Barlow Condensed Bold local (SIL OFL, licença em dist/fonts) para títulos esportivos e numerais de destaque; fonte de sistema sem serifa para informações e controles. Sem dependência de fontes externas.
+- Unidades: 4/8/12/16/24/32; raios 9–20; no máximo uma ação primária por contexto. Textos de ajuda claros, ícone + rótulo, estados de foco, toque confortável.
+- Foto editorial gerada especialmente para Ritmo (dist/media/ritmo-studio.webp), sem imitar marca de terceiro; não representa instrução de exercício. Guias anteriores e links de referência mantidos.
+- Desktop: marca/navegação/perfil em uma barra horizontal, conteúdo centralizado. Mobile: marca/perfil no topo, navegação de cinco destinos no rodapé e menu Mais para outros.
+- Início: sessão principal, semana, atalhos de uso e histórico/ evolução reais. Treinos: seletor de fichas, resumo, ação disponível e lista de movimentos. Execução: progresso, mídia, entrada de série, descanso e lista de movimentos.
+- Quando iniciar não é possível, a ação informa o impedimento e direciona à avaliação ou à explicação de pausa, sem confirmar orientação médica em nome da pessoa. Não ampliar intensidade/carga automaticamente.
+- Imagens de demonstração esquemáticas seguem rotuladas. Não usar fotos geradas como prova de técnica correta.
+- Testes: npm run check; npm test; conferir temas, 375px e desktop, teclado, zoom e estado de sessão. Dados fictícios em homologação. Não alegar conformidade WCAG completa ou teste físico sem comprovação.

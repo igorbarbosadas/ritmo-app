@@ -10,6 +10,8 @@ function fixture(overrides={}){
  const storage=new Map(),nodes=new Map(),events={};
  const node=()=>({textContent:'',innerHTML:'',dataset:{},classList:{add(){},remove(){}},setAttribute(){},getAttribute(){return "";},addEventListener(){},querySelector(){return null;}});
  const context=vm.createContext({console,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},location:{hash:'#inicio'},document:{body:node(),documentElement:node(),querySelector(s){if(['#planner-form','#weight-chart','#page .motion-view'].includes(s))return null;if(!nodes.has(s))nodes.set(s,node());return nodes.get(s);},addEventListener(k,f){events[k]=f;}},requestAnimationFrame(){},setTimeout(){return 1;},clearTimeout(){},setInterval(){return 1;},clearInterval(){},addEventListener(){},scrollTo(){},FormData:class {constructor(data){this.data=data;}get(k){return this.data[k]??null;}getAll(k){return this.data[k]??[];}has(k){return Object.hasOwn(this.data,k);}*[Symbol.iterator](){yield*Object.entries(this.data);}}});
+ context.document.getElementById=id=>nodes.get('#'+id)||null;
+ context.nodes=nodes;
  context.window=context;
  const run=source=>vm.runInContext(source,context);
  for(const file of ['exercise.js','planner.js','insights.js','agenda.js','profiles.js','app.js'])run(fs.readFileSync(path.join(__dirname,'../dist',file),'utf8'));
@@ -78,4 +80,28 @@ test('review saves and returns to the routine without inventing clinical clearan
  assert.equal(run('activeSession'),null);
  assert.equal(run('state.planConfig["p-a"].rest'),110);
  assert.match(run('workoutPage()'),/Revisar avaliação/);
+});
+
+test('home prioritizes the scheduled session and retains safety readiness',()=>{
+ const run=fixture({cleared:true,pain:'none',days:[0,1,2,3,4,5,6]});
+ run("state.generated.schedule=[{day:(new Date().getDay()+6)%7,planId:'p-a'}]");
+ const home=run('overview()');
+ assert.match(home,/data-start="p-a">Iniciar treino/);
+ assert.match(home,/Esta semana/);
+ assert.match(home,/data-open-plan="p-a"/);
+ run("state.profile.cleared=false");
+ assert.match(run('overview()'),/data-start="p-a">Revisar avaliação/);
+ assert.match(run('overview()'),/aguardando orientação profissional/);
+});
+test('session quantity controls adjust only actual entered repetitions and respect bounds',()=>{
+ const run=fixture({cleared:true,pain:'none'});
+ run("start('p-a');capturedModal.handler({well:'on'});nodes.set('#actual-amount',{value:'6',min:'1',max:'99',focus(){}})");
+ run("stepSessionInput('actual-amount',1)");
+ assert.equal(run("nodes.get('#actual-amount').value"),'7');
+ run("nodes.get('#actual-amount').value='1';stepSessionInput('actual-amount',-1)");
+ assert.equal(run("nodes.get('#actual-amount').value"),'1');
+ run("nodes.get('#actual-amount').value='99';stepSessionInput('actual-amount',1)");
+ assert.equal(run("nodes.get('#actual-amount').value"),'99');
+ assert.equal(run('activeSession.entries.length'),0);
+ assert.match(run('sessionMarkup()'),/Concluir série/);
 });

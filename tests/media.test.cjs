@@ -7,3 +7,13 @@ test('external references are explicit YouTube links without embeds',()=>{assert
 test('the manifest and assets work under a GitHub Pages repository subpath',()=>{const m=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../dist/manifest.webmanifest')));assert.equal(m.start_url,'./');assert.equal(m.id,'./');assert.equal(m.scope,'./');const index=fs.readFileSync(path.resolve(__dirname,'../dist/index.html'),'utf8');assert.ok(index.includes('./design-v5.css'));});
 
 test('fallback branch-root entry opens the application, not the README',()=>{const html=fs.readFileSync(path.resolve(__dirname,'../index.html'),'utf8');assert.ok(html.includes('url=./dist/'));assert.ok(fs.existsSync(path.resolve(__dirname,'../dist/index.html')));});
+
+test('Ritmo 7 ships an original editorial WebP and licensed local display font',()=>{
+ const media=fs.readFileSync(path.join(dir,'ritmo-studio.webp'));
+ assert.equal(media.toString('ascii',8,12),'WEBP');assert.ok(media.length<200000);
+ assert.ok(fs.existsSync(path.resolve(__dirname,'../dist/fonts/barlow-condensed-bold.ttf')));
+ assert.match(fs.readFileSync(path.resolve(__dirname,'../dist/fonts/LICENSE-Barlow.txt'),'utf8'),/SIL OPEN FONT LICENSE/i);
+ const index=fs.readFileSync(path.resolve(__dirname,'../dist/index.html'),'utf8');
+ assert.match(index,/ritmo-v7\.css\?v=7\.0\.0/);
+ assert.match(index,/<header class="sidebar app-header">/);
+});
