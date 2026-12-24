@@ -45,16 +45,25 @@ function drawMarch(ctx,z){chairSide(ctx);path(ctx,[[163,179],[217,183],[219,233]
 
 function draw(canvas,id,phase){const rect=canvas.getBoundingClientRect();if(rect.width===0||rect.height===0)return;const dpr=Math.min(window.devicePixelRatio||1,2);const w=Math.round(rect.width*dpr),h=Math.round(rect.height*dpr);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}const ctx=canvas.getContext('2d');if(!ctx)return;const scale=Math.min(w/480,h/268);ctx.setTransform(scale,0,0,scale,(w-480*scale)/2,(h-268*scale)/2);background(ctx,id);let z=smooth(phase);switch(id){case 'curl':drawCurl(ctx,z);break;case 'raise':drawRaise(ctx,z);break;case 'press':drawPress(ctx,z);break;case 'shoulders':drawShoulders(ctx,phase);break;case 'wrists':drawWrists(ctx,phase);break;case 'breath':drawBreath(ctx,z);break;case 'row':drawRow(ctx,z);break;case 'wallpush':drawWall(ctx,z);break;case 'sitstand':drawSitStand(ctx,z);break;case 'calf':drawCalf(ctx,z);break;case 'bridge':drawBridge(ctx,z);break;case 'march':drawMarch(ctx,z);break;}}
 /* Media preferences are local and never transmitted. */
-const modes={video:'Vídeo',images:'Imagens',animation:'Animação'};
+const modes={video:'Vídeo local',images:'Imagens',animation:'Animação',reference:'Referência'};
+const cc='https://www.youtube.com/watch?v=JIXkf_i3kG0&t=';
+const strength='https://www.nhs.uk/live-well/exercise/strength-exercises/';
 const references={
- curl:{provider:'British Heart Foundation',url:'https://www.youtube.com/watch?v=NkHMLUmckUI&t=177s'},
- sitstand:{provider:'British Heart Foundation',url:'https://www.youtube.com/watch?v=NkHMLUmckUI&t=151s'},
- calf:{provider:'British Heart Foundation',url:'https://www.youtube.com/watch?v=NkHMLUmckUI&t=42s'},
- bridge:{provider:'British Heart Foundation',url:'https://www.youtube.com/watch?v=NkHMLUmckUI&t=274s'},
- wallpush:{provider:'British Heart Foundation',url:'https://www.youtube.com/watch?v=NkHMLUmckUI&t=320s'},
- row:{provider:'Cleveland Clinic',url:'https://www.youtube.com/watch?v=JIXkf_i3kG0&t=497s'}
+ curl:{provider:'Cleveland Clinic',url:cc+'303s',kind:'video',note:'Capítulo de rosca de bíceps; a posição pode variar. Prefira a versão sentada autorizada para você.'},
+ raise:{provider:'North Tees and Hartlepool NHS',url:'https://www.nth.nhs.uk/resources/chair-exercises/',kind:'photos',note:'Procure “Lateral Raise”. O material mostra elevação de um braço sentado.'},
+ press:{provider:'Mayo Clinic',url:'https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/chest-press/vid-20084677',kind:'video',note:'O vídeo mostra a versão com halteres no banco; a página também descreve a opção no chão.'},
+ shoulders:{provider:'Oxford University Hospitals NHS',url:'https://www.ouh.nhs.uk/media/t5wlmkxo/106310outpatients.pdf#page=10',kind:'photos',note:'Página 10: Shoulder rolls, demonstração sentada.'},
+ wrists:{provider:'Leeds Teaching Hospitals NHS',url:'https://www.leedsth.nhs.uk/patients/resources/wrist-exercises/',kind:'photos',note:'Procure “Wrist flexion and extension” (flexão e extensão do punho).'},
+ row:{provider:'Cleveland Clinic',url:cc+'497s',kind:'video',note:'Capítulo de remada inclinada sentada.'},
+ wallpush:{provider:'Cleveland Clinic',url:cc+'346s',kind:'video',note:'Capítulo de flexão na parede.'},
+ sitstand:{provider:'Cleveland Clinic',url:cc+'115s',kind:'video',note:'Capítulo de sentar e levantar de uma cadeira.'},
+ calf:{provider:'NHS',url:strength,kind:'photos',note:'Procure “Calf raises”, elevação de calcanhares com apoio.'},
+ bridge:{provider:'Cleveland Clinic',url:cc+'443s',kind:'video',note:'Capítulo de ponte de glúteos.'},
+ march:{provider:'NHS',url:'https://www.nhs.uk/live-well/exercise/sitting-exercises/',kind:'photos',note:'Procure “Hip marching”, elevação de joelhos sentado.'},
+ breath:{provider:'NHS',url:'https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/',kind:'text',note:'Guia de respiração confortável, inclusive sentado.'}
 };
-function referenceLink(id){const r=references[id];return r?'<div class="motion-reference"><span class="yt-mark" aria-hidden="true">▶</span><div><b>Vídeo de referência</b><span>'+r.provider+' · em inglês</span></div><a href="'+r.url+'" target="_blank" rel="noopener noreferrer" class="link-btn">Ver no YouTube</a><p class="fine">Referência externa de execução; pode mostrar variações. Respeite a avaliação e os exercícios autorizados para você.</p></div>':'';}
+function referenceKind(id){return ({video:'Vídeo com pessoa',photos:'Guia ilustrado',text:'Guia de leitura'})[references[id]?.kind]||'Sem referência externa';}
+function referenceLink(id){const r=references[id];if(!r)return '';const yt=r.url.startsWith('https://www.youtube.com/');return '<div class="external-guide"><div class="external-guide-meta"><span class="source-type">'+referenceKind(id)+'</span><span>Em inglês</span></div><h3>'+r.provider+'</h3><p>'+r.note+'</p><a href="'+r.url+'" target="_blank" rel="noopener noreferrer" class="btn primary">'+(yt?'Abrir vídeo no YouTube':r.kind==='video'?'Abrir vídeo na fonte':'Abrir guia na fonte')+' <span aria-hidden="true">↗</span></a><p class="fine">Abre em outra aba. A fonte pode mostrar outras variações e quantidades; siga apenas a orientação recebida e o exercício autorizado.</p></div>';}
 
 function preferredMode(){
  try{const saved=localStorage.getItem('ritmo-media-mode-v1');if(Object.hasOwn(modes,saved))return saved;}catch{}
@@ -67,6 +76,7 @@ function destroy(){
 }
 function pane(id,mode){
  const g=guides[id];
+ if(mode==='reference')return referenceLink(id);
  if(mode==='images')return '<div class="motion-stills"><figure><img src="'+mediaPath(id,'start.webp')+'" alt="'+g.title+', posição inicial" width="480" height="268"><figcaption>Posição inicial</figcaption></figure><figure><img src="'+mediaPath(id,'move.webp')+'" alt="'+g.title+', posição durante o movimento" width="480" height="268"><figcaption>Durante o movimento</figcaption></figure></div><p class="media-caption">Consulte as duas posições e as instruções abaixo. Volte com controle à posição inicial.</p>';
  if(mode==='video')return '<div class="motion-video-wrap"><video controls playsinline preload="metadata" poster="'+mediaPath(id,'start.webp')+'" aria-label="Vídeo ilustrativo: '+g.title+'"><source src="'+mediaPath(id,'demo.mp4')+'" type="video/mp4">Seu navegador não reproduz este vídeo. Selecione Imagens.</video></div><p class="media-caption">Vídeo ilustrativo, sem áudio. Use os controles do player para pausar, avançar e repetir.</p>';
  return '<div class="motion-canvas"><span class="motion-tag">DEMONSTRAÇÃO ILUSTRATIVA</span><canvas aria-label="Ilustração animada de '+g.title+'" role="img"></canvas><span class="motion-focus">'+g.focus+'</span></div><div class="motion-controls"><button type="button" class="btn secondary motion-play" aria-pressed="false">Reproduzir</button><input type="range" class="motion-range" min="0" max="100" value="0" aria-label="Posição da animação"></div><div class="motion-instruction"><span class="motion-dot"></span><p class="motion-status">'+g.cues[0]+'</p></div>';
@@ -90,9 +100,9 @@ function mount(container,id){
    video.addEventListener('error',()=>{if(content.isConnected){const caption=content.querySelector('.media-caption');caption.textContent='Não foi possível carregar o vídeo. Selecione Imagens ou Animação.';}});
   }
  }
- container.onclick=e=>{const b=e.target.closest('[data-media-mode]');if(!b)return;saveMode(b.dataset.mediaMode);useMode(b.dataset.mediaMode);};
+ container.onclick=e=>{const b=e.target.closest('[data-media-mode]');if(!b)return;if(b.dataset.mediaMode!=='reference')saveMode(b.dataset.mediaMode);useMode(b.dataset.mediaMode);};
  useMode(preferredMode());
 }
-function markup(id){const g=guides[id];if(!g)return '';const mode=preferredMode();return '<div class="motion-view" data-motion="'+id+'"><div class="motion-tabbar" role="group" aria-label="Formato da demonstração">'+Object.entries(modes).map(([k,label])=>'<button type="button" data-media-mode="'+k+'" aria-pressed="'+(k===mode)+'" class="media-tab '+(k===mode?'active':'')+'">'+label+'</button>').join('')+'</div><div class="motion-content">'+pane(id,mode)+'</div>'+referenceLink(id)+'</div>';}
-window.RitmoMotion={guides,mount,markup,destroy,renderFrame:draw,references};
+function markup(id,mode=preferredMode()){const g=guides[id];if(!g)return '';if(!Object.hasOwn(modes,mode))mode=preferredMode();return '<div class="motion-view" data-motion="'+id+'"><div class="motion-tabbar" role="group" aria-label="Formato da demonstração">'+Object.entries(modes).map(([k,label])=>'<button type="button" data-media-mode="'+k+'" aria-pressed="'+(k===mode)+'" class="media-tab '+(k===mode?'active':'')+'">'+label+'</button>').join('')+'</div><div class="motion-content">'+pane(id,mode)+'</div></div>';}
+window.RitmoMotion={guides,mount,markup,destroy,renderFrame:draw,references,referenceKind};
 })();

@@ -105,3 +105,35 @@ test('session quantity controls adjust only actual entered repetitions and respe
  assert.equal(run('activeSession.entries.length'),0);
  assert.match(run('sessionMarkup()'),/Concluir série/);
 });
+
+test('library search handles multiple words and accented muscle names',()=>{
+ const run=fixture();
+ run("libraryQuery='halteres bíceps'");
+ assert.deepEqual(Array.from(run('libraryKeys()')).sort(),['curl','row']);
+ run("libraryQuery='gluteos colchonete'");
+ assert.deepEqual(Array.from(run('libraryKeys()')),['bridge']);
+ assert.match(run('librarySection()'),/1 de 12 movimentos/);
+ run("libraryQuery='nao existe'");
+ assert.match(run('libraryCards()'),/Limpar filtros/);
+});
+test('library reference formats and favorites are independent filters',()=>{
+ const run=fixture();
+ run("libraryMedia='video'");
+ assert.equal(run('libraryKeys().length'),6);
+ run("libraryGroup='favorites';state.favorites=['row','breath']");
+ assert.deepEqual(Array.from(run('libraryKeys()')),['row']);
+ run("libraryMedia='all'");
+ assert.deepEqual(Array.from(run('libraryKeys()')).sort(),['breath','row']);
+ run("libraryGroup='compatible';state.profile.assessmentComplete=false");
+ assert.equal(run('libraryKeys().length'),0);
+});
+test('session places real series input before media and exposes execution instructions',()=>{
+ const run=fixture({cleared:true,pain:'none'});
+ run("start('p-a');capturedModal.handler({well:'on'})");
+ const html=run('sessionMarkup()');
+ assert.ok(html.indexOf('id="series-form"')<html.indexOf('data-motion='));
+ assert.match(html,/Planejado/);
+ assert.match(html,/Como executar/);
+ assert.match(html,/Concluir série/);
+ assert.match(html,/Encerrar e salvar/);
+});

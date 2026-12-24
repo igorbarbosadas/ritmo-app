@@ -1,6 +1,6 @@
 # Ritmo — Treino pessoal
 
-Aplicação web responsiva para organizar treinos em casa, acompanhar séries e registrar evolução e bem-estar. Versão 7.0.0.
+Aplicação web responsiva para organizar treinos em casa, acompanhar séries e registrar evolução e bem-estar. Versão 8.0.0.
 
 ## Recursos
 
@@ -13,7 +13,9 @@ Aplicação web responsiva para organizar treinos em casa, acompanhar séries e 
 - Treinos guiados com animações originais, registro de séries, cargas, repetições e intervalos de descanso.
 - Calendário mensal com plano atual, atividades realizadas e check-ins.
 - Biblioteca visual de 12 movimentos, com vídeos MP4 ilustrativos, 24 imagens WebP, animação interativa, pesquisa, filtros e favoritos.
-- Seis referências externas do YouTube selecionadas por correspondência com exercícios específicos, sem incorporação de player externo.
+- Referências externas para os 12 movimentos: seis vídeos de pessoas, cinco guias ilustrados e um guia de leitura, com fonte e avisos de variações em cada exercício. Abertura voluntária em nova aba; nenhum player externo carregado automaticamente.
+- Biblioteca com busca por múltiplos termos, categorias, favoritos, formatos de referência e contagem de resultados.
+- Execução focada no registro: formulário antes da mídia, quantidade planejada separada da realizada, botões fixos no celular e instruções consultáveis durante a sessão.
 - Relatório de 7, 30 e 90 dias, histórico por exercício e exportação CSV.
 - Peso, medidas corporais, diário de bem-estar, modo noturno, importação e exportação de backup JSON.
 
@@ -67,7 +69,11 @@ O GitHub Pages no plano gratuito requer repositório público, conforme a docume
 
 ### Referências externas de demonstração
 
-- British Heart Foundation: [Strength exercises you can do at home](https://www.youtube.com/watch?v=NkHMLUmckUI) — trechos de elevação de calcanhares, sentar e levantar, rosca sentada, ponte e flexão na parede.
-- Cleveland Clinic: [Cardiac Rehabilitation Exercises](https://www.youtube.com/watch?v=JIXkf_i3kG0) — trecho de remada sentada inclinada. Referência de execução, não indicação de reabilitação cardíaca.
+- Cleveland Clinic: [Cardiac Rehabilitation Exercises](https://www.youtube.com/watch?v=JIXkf_i3kG0) — capítulos de rosca de bíceps, sentar e levantar, flexão na parede, ponte e remada sentada. Referência de execução, não indicação de reabilitação cardíaca.
+- Mayo Clinic: [Chest press with dumbbell](https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/chest-press/vid-20084677) — vídeo da versão no banco; página explica a alternativa no chão.
+- North Tees and Hartlepool NHS: [Chair exercises](https://www.nth.nhs.uk/resources/chair-exercises/) — elevação lateral sentada.
+- Oxford University Hospitals NHS: [Seated Exercise Programme](https://www.ouh.nhs.uk/media/t5wlmkxo/106310outpatients.pdf#page=10) — círculos de ombros.
+- Leeds Teaching Hospitals NHS: [Wrist exercises](https://www.leedsth.nhs.uk/patients/resources/wrist-exercises/) — flexão/extensão de punho.
+- NHS: [Strength exercises](https://www.nhs.uk/live-well/exercise/strength-exercises/), [Sitting exercises](https://www.nhs.uk/live-well/exercise/sitting-exercises/) e [Breathing exercises](https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/) — calcanhares, elevação de joelhos e respiração.
 
-Os vídeos externos abrem sob demanda no YouTube; não são copiados nem incorporados. Os vídeos MP4 e imagens internas são renderizações originais do mesmo modelo ilustrativo usado na animação, sem áudio e sem reproduzir material de terceiros. A imagem editorial do painel foi gerada para o projeto. Para recriar as animações em assets estáticos, consulte `scripts/render-media.cjs` (requer @napi-rs/canvas e FFmpeg voluntariamente; não é necessário para executar o app).
+As fontes externas abrem sob demanda no site original; não são copiadas nem incorporadas. As referências estão em inglês. As sugestões de quantidades e variações apresentadas nas fontes não substituem o plano individual orientado. Os vídeos MP4 e imagens internas são renderizações originais do mesmo modelo ilustrativo usado na animação, sem áudio. A imagem editorial do painel foi gerada para o projeto. Para recriar as animações em assets estáticos, consulte scripts/render-media.cjs (requer @napi-rs/canvas e FFmpeg voluntariamente; não é necessário para executar o app).

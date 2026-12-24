@@ -1,4 +1,4 @@
-# Ritmo — sistema visual 7.0
+# Ritmo — sistema visual 8.0
 
 ## Produto e direção
 Aplicativo de movimento pessoal para adultos. O sucesso é encontrar a sessão, ver os movimentos, registrar o que realmente fez e voltar ao seu histórico. O uso é sem conta; perfis, avaliação e treino continuam locais. As regras de segurança do planejador e os estados de orientação profissional foram preservados.
@@ -22,3 +22,9 @@ Aplicativo de movimento pessoal para adultos. O sucesso é encontrar a sessão, 
 - Quando iniciar não é possível, a ação informa o impedimento e direciona à avaliação ou à explicação de pausa, sem confirmar orientação médica em nome da pessoa. Não ampliar intensidade/carga automaticamente.
 - Imagens de demonstração esquemáticas seguem rotuladas. Não usar fotos geradas como prova de técnica correta.
 - Testes: npm run check; npm test; conferir temas, 375px e desktop, teclado, zoom e estado de sessão. Dados fictícios em homologação. Não alegar conformidade WCAG completa ou teste físico sem comprovação.
+
+## Evolução 8.0 — descoberta e sessão
+- A biblioteca usa busca de múltiplos termos sem distinção de acentos, categorias, filtro por material externo, contagem de resultados e favoritos. A compatibilidade de equipamento/restrições não significa liberação clínica.
+- O seletor de mídia mantém vídeos/estáticos/animações locais e acrescenta uma aba Referência com fonte, idioma, formato, eventual diferença da versão e abertura intencional em nova aba. Sem iframes, carregamento de miniaturas remotas ou cópias de vídeos de terceiros.
+- Sessão: o registro de série vem antes da mídia na ordem de leitura; desktop divide registro e demonstração em duas colunas, e mobile tem ação de concluir permanente enquanto registra. A lista completa fica abaixo. No descanso, segue visível o cronômetro e a próxima série. Ações de encerrar continuam disponíveis.
+- CSS incremental em dist/ritmo-v8.css. Sem mudança do esquema de armazenamento ou das regras de elegibilidade, doses, progressão e segurança. As referências externas não são prescrições.
